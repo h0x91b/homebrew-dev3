@@ -1,6 +1,6 @@
 cask "dev3" do
-  version "1.65.2"
-  sha256 "20f017fe95d65aff0686b54038a3ac2a9336e2af920a04dea2df3b29c94c2b1b"
+  version "1.66.0"
+  sha256 "f69bff10d016b6cb2c6f505a1375948dd6b9722651a634f3e84bf9a893778a52"
 
   url "https://github.com/h0x91b/dev-3.0/releases/download/v#{version}/stable-macos-arm64-dev-3.0.dmg"
   name "dev-3.0"
