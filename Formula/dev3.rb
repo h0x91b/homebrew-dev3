@@ -1,29 +1,29 @@
 class Dev3 < Formula
   desc "Terminal-centric project manager for AI coding agents (CLI + headless)"
   homepage "https://h0x91b.github.io/dev-3.0/"
-  version "1.69.0"
+  version "1.69.1"
   license "Apache-2.0"
 
   on_macos do
     on_arm do
-      url "https://releases.h0x91b.com/dev-3.0/v1.69.0/dev3-cli-macos-arm64.tar.gz"
-      sha256 "dfa14aeb516b13ba9f0a47bf34358a767728bd95b59e3a2708f8470639a5e3cf"
+      url "https://releases.h0x91b.com/dev-3.0/v1.69.1/dev3-cli-macos-arm64.tar.gz"
+      sha256 "ac00eefb39b504d7158107adc1ea3c2396151c4a10cb3eb4a175f61ac65e9dc8"
     end
     on_intel do
-      url "https://releases.h0x91b.com/dev-3.0/v1.69.0/dev3-cli-macos-x64.tar.gz"
-      sha256 "13894273ed47ccc297332081c5250cf57f02a523010f0fbc200612afbff69bb8"
+      url "https://releases.h0x91b.com/dev-3.0/v1.69.1/dev3-cli-macos-x64.tar.gz"
+      sha256 "c82de92ebb46753a75915f734afa2cb40131f70edd98f7182a2a5985b89dbd49"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://releases.h0x91b.com/dev-3.0/v1.69.0/dev3-cli-linux-x64.tar.gz"
-      sha256 "193635046087ca2bfd105c7193f94c46ab7218f8640723c4a05aba56a0c08030"
+      url "https://releases.h0x91b.com/dev-3.0/v1.69.1/dev3-cli-linux-x64.tar.gz"
+      sha256 "e08cb3e41f39f8fbe2ae82a3dbf4c9475649e83c4e76d383575930277f953368"
     end
     on_arm do
-        url "https://releases.h0x91b.com/dev-3.0/v1.69.0/dev3-cli-linux-arm64.tar.gz"
-        sha256 "493df5758d6d68df9ec81143691c6e15f568a6476b274b14cc2ed0c7571c8f08"
-      end
+      url "https://releases.h0x91b.com/dev-3.0/v1.69.1/dev3-cli-linux-arm64.tar.gz"
+      sha256 "8bc2518cd27355454ae7a3ed4067cf46ceb928a067e29e67baea5cb2f0f4b13b"
+    end
   end
 
   # No tmux dependency on macOS: the tarball ships a self-contained
