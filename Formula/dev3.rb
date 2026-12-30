@@ -1,28 +1,28 @@
 class Dev3 < Formula
   desc "Terminal-centric project manager for AI coding agents (CLI + headless)"
   homepage "https://h0x91b.github.io/dev-3.0/"
-  version "1.69.1"
+  version "1.70.0"
   license "Apache-2.0"
 
   on_macos do
     on_arm do
-      url "https://releases.h0x91b.com/dev-3.0/v1.69.1/dev3-cli-macos-arm64.tar.gz"
-      sha256 "ac00eefb39b504d7158107adc1ea3c2396151c4a10cb3eb4a175f61ac65e9dc8"
+      url "https://releases.h0x91b.com/dev-3.0/v1.70.0/dev3-cli-macos-arm64.tar.gz"
+      sha256 "e9ae3def6e15effbb7bfaa8a4ef696a22d46b1f498fdcc48a150d735074c94e4"
     end
     on_intel do
-      url "https://releases.h0x91b.com/dev-3.0/v1.69.1/dev3-cli-macos-x64.tar.gz"
-      sha256 "c82de92ebb46753a75915f734afa2cb40131f70edd98f7182a2a5985b89dbd49"
+      url "https://releases.h0x91b.com/dev-3.0/v1.70.0/dev3-cli-macos-x64.tar.gz"
+      sha256 "6ece2dca93303e91f7d54f48c08f057bf6d83b849bb9f43f081937b225ddf670"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://releases.h0x91b.com/dev-3.0/v1.69.1/dev3-cli-linux-x64.tar.gz"
-      sha256 "e08cb3e41f39f8fbe2ae82a3dbf4c9475649e83c4e76d383575930277f953368"
+      url "https://releases.h0x91b.com/dev-3.0/v1.70.0/dev3-cli-linux-x64.tar.gz"
+      sha256 "4fe97c1a0c3a74c52a3079192d08cfb4f5a60cb4f05aa7eda283dc914befe8a3"
     end
     on_arm do
-      url "https://releases.h0x91b.com/dev-3.0/v1.69.1/dev3-cli-linux-arm64.tar.gz"
-      sha256 "8bc2518cd27355454ae7a3ed4067cf46ceb928a067e29e67baea5cb2f0f4b13b"
+      url "https://releases.h0x91b.com/dev-3.0/v1.70.0/dev3-cli-linux-arm64.tar.gz"
+      sha256 "fe6b52160e7c8f84732f900a2a47457277c864d59540ccc7f104e46c95213599"
     end
   end
 
@@ -37,19 +37,10 @@ class Dev3 < Formula
   depends_on "cloudflared"
 
   def install
-    # artifact-template ships in every CLI tarball (create-cli-tarball.sh)
-    # and MUST land next to the binary in libexec — the app resolves it at
-    # libexec/artifact-template. Without it, launching ANY task fails with
-    # "Bundled dev3 artifact template not found".
-    libexec.install "dev3", "dist", "artifact-template"
-    chmod 0755, libexec/"dev3"
-    # Bundled self-contained tmux (macOS tarballs only). The app
-    # resolves it at libexec/tmux/tmux — next to the real binary,
-    # same layout as the extracted tarball.
-    if File.exist?("tmux")
-      libexec.install "tmux"
-      chmod 0755, libexec/"tmux/tmux"
-    end
+    # Everything in the tarball, never a list of names: the app looks for its
+    # parts (dist, artifact-template, bifrost, tmux on macOS) next to the real
+    # binary, and a part this file does not name would be missing without a word.
+    libexec.install Dir["*"]
     # `dev3` is a single binary that is both the CLI and the headless
     # server (`dev3 remote` boots the server in-process). It serves the
     # UI from the sibling `dist/` resolved via realpath(execPath), so it
